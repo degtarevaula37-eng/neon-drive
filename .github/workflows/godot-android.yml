@@ -8,6 +8,10 @@ on:
       - '.github/workflows/godot-android.yml'
     branches: [main]
 
+concurrency:
+  group: neon-drive-godot-android
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
