@@ -13,4 +13,6 @@ npm run dev
 npm run build
 ```
 
+Android APK builds are automated with GitHub Actions. Open the Actions tab and download the `neon-drive-debug-apk` artifact after a successful run.
+
 Open the Vite URL on a phone or desktop. Touch controls are included.
