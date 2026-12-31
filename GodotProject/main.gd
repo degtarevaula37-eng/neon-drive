@@ -152,13 +152,27 @@ func _build_player_car() -> void:
 	car.name = "Player car"
 	car.position = Vector3(0, 0.15, 5)
 	add_child(car)
-	_create_car_model(car, CAR_RED, true)
+	_create_player_visual()
 	camera = Camera3D.new()
 	camera.position = Vector3(0, 5.3, 10.8)
 	camera.rotation_degrees = Vector3(-18, 0, 0)
 	camera.fov = 72.0
 	camera.current = true
 	car.add_child(camera)
+
+func _create_player_visual() -> void:
+	# Detailed CC0 glTF sports car. Source forward is +X; Godot forward is -Z.
+	var asset_path := "res://Assets/Vehicles/spectral_gt_rs_game_ready.glb"
+	if ResourceLoader.exists(asset_path):
+		var packed := load(asset_path) as PackedScene
+		if packed != null:
+			var visual := packed.instantiate()
+			visual.name = "Spectral GT RS"
+			visual.rotation_degrees.y = 90.0
+			car.add_child(visual)
+			return
+	# Fallback keeps editor preview functional before CI downloads the asset.
+	_create_car_model(car, CAR_RED, true)
 
 func _create_car_model(parent: Node3D, paint: Color, player := false) -> void:
 	var shell := _material(paint, 0.25, 0.72, 0.24)
