@@ -1,0 +1,33 @@
+name: Build Godot Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'GodotProject/**'
+      - '.github/workflows/godot-android.yml'
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Export Android APK
+        run: |
+          mkdir -p Builds
+          godot --headless --path GodotProject --editor --quit
+          godot --headless --path GodotProject --export-debug "Android" Builds/NeonDrive-Godot.apk
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-drive-godot-apk
+          path: Builds/NeonDrive-Godot.apk
+          if-no-files-found: error
+          retention-days: 14
