@@ -92,13 +92,13 @@ namespace NeonDrive.Editor
             var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
             body.name = "Body"; body.transform.SetParent(car.transform, false);
             body.transform.localPosition = new Vector3(0, .58f, 0); body.transform.localScale = new Vector3(1.9f, .55f, 3.8f);
-            var paint = new Material(Shader.Find("Standard")) { color = new Color(.02f, .65f, .78f), metallic = .72f, glossiness = .88f };
+            var paint = new Material(Shader.Find("Standard")); paint.color = new Color(.02f, .65f, .78f); paint.SetFloat("_Metallic", .72f); paint.SetFloat("_Glossiness", .88f);
             body.GetComponent<Renderer>().sharedMaterial = paint;
 
             var cabin = GameObject.CreatePrimitive(PrimitiveType.Cube);
             cabin.name = "Cabin"; cabin.transform.SetParent(car.transform, false);
             cabin.transform.localPosition = new Vector3(0, 1.12f, .05f); cabin.transform.localScale = new Vector3(1.45f, .62f, 1.7f);
-            cabin.GetComponent<Renderer>().sharedMaterial = new Material(Shader.Find("Standard")) { color = new Color(.04f, .1f, .16f), metallic = .35f, glossiness = .9f };
+            var glassMaterial = new Material(Shader.Find("Standard")); glassMaterial.color = new Color(.04f, .1f, .16f); glassMaterial.SetFloat("_Metallic", .35f); glassMaterial.SetFloat("_Glossiness", .9f); cabin.GetComponent<Renderer>().sharedMaterial = glassMaterial;
 
             Vector3[] positions = { new Vector3(-.98f, .35f, -1.22f), new Vector3(.98f, .35f, -1.22f), new Vector3(-.98f, .35f, 1.22f), new Vector3(.98f, .35f, 1.22f) };
             string[] suffix = { "FL", "FR", "RL", "RR" };
@@ -111,7 +111,7 @@ namespace NeonDrive.Editor
                 visual.name = "WheelVisual_" + suffix[i]; visual.transform.SetParent(car.transform, false);
                 visual.transform.localPosition = positions[i]; visual.transform.localRotation = Quaternion.Euler(0, 0, 90);
                 visual.transform.localScale = new Vector3(.72f, .22f, .72f);
-                visual.GetComponent<Renderer>().sharedMaterial = new Material(Shader.Find("Standard")) { color = new Color(.055f, .06f, .075f), glossiness = .3f };
+                var tireMaterial = new Material(Shader.Find("Standard")); tireMaterial.color = new Color(.055f, .06f, .075f); tireMaterial.SetFloat("_Glossiness", .3f); visual.GetComponent<Renderer>().sharedMaterial = tireMaterial;
                 Object.DestroyImmediate(visual.GetComponent<Collider>());
             }
             return car;
