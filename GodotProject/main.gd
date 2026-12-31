@@ -1,6 +1,6 @@
 extends Node3D
 
-const ROAD_LENGTH := 240.0
+const ROAD_LENGTH := 1800.0
 const ROAD_HALF := 7.0
 const MAX_SPEED := 78.0
 const CAR_RED := Color(0.92, 0.025, 0.16)
@@ -110,14 +110,14 @@ func _build_road() -> void:
 	var asphalt := _material(Color(0.035, 0.045, 0.065), 0.05, 0.15, 0.82)
 	var curb := _material(Color(0.12, 0.15, 0.2), 0.15)
 	var white := _material(Color(0.7, 0.85, 0.95), 0.65)
-	_box(self, "Race asphalt", Vector3(0, -0.22, -112), Vector3(14, 0.4, ROAD_LENGTH), asphalt)
-	_box(self, "Left neon rail", Vector3(-7.05, 0.12, -112), Vector3(0.16, 0.24, ROAD_LENGTH), _material(CYAN, 2.2))
-	_box(self, "Right neon rail", Vector3(7.05, 0.12, -112), Vector3(0.16, 0.24, ROAD_LENGTH), _material(PINK, 2.0))
+	_box(self, "Race asphalt", Vector3(0, -0.22, -892), Vector3(14, 0.4, ROAD_LENGTH), asphalt)
+	_box(self, "Left neon rail", Vector3(-7.05, 0.12, -892), Vector3(0.16, 0.24, ROAD_LENGTH), _material(CYAN, 2.2))
+	_box(self, "Right neon rail", Vector3(7.05, 0.12, -892), Vector3(0.16, 0.24, ROAD_LENGTH), _material(PINK, 2.0))
 	for x in [-4.65, 0.0, 4.65]:
-		_box(self, "Lane stripe", Vector3(x, 0.015, -112), Vector3(0.075, 0.035, ROAD_LENGTH), white)
-	for z in range(-225, 15, 12):
+		_box(self, "Lane stripe", Vector3(x, 0.015, -892), Vector3(0.075, 0.035, ROAD_LENGTH), white)
+	for z in range(-1785, 15, 12):
 		_box(self, "Dash", Vector3(0, 0.025, float(z)), Vector3(0.13, 0.04, 5.2), _material(Color(0.55, 0.75, 0.9), 0.55))
-	for z in range(-220, 10, 20):
+	for z in range(-1780, 10, 20):
 		for side in [-1.0, 1.0]:
 			var lamp := Node3D.new()
 			lamp.position = Vector3(side * 8.1, 0, float(z))
@@ -129,7 +129,7 @@ func _build_road() -> void:
 func _build_city() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 91735
-	for z in range(-230, 25, 13):
+	for z in range(-1790, 25, 18):
 		for side in [-1.0, 1.0]:
 			var width := rng.randf_range(5.0, 9.0)
 			var height := rng.randf_range(9.0, 30.0)
@@ -270,11 +270,12 @@ func _build_hud() -> void:
 	status_label.add_theme_font_size_override("font_size", 28)
 	status_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.95))
 	layer.add_child(status_label)
-	_add_control(layer, "◀", Vector2(28, -112), "left", Vector2(82, 76))
-	_add_control(layer, "▶", Vector2(120, -112), "right", Vector2(82, 76))
-	_add_control(layer, "BRAKE", Vector2(-280, -105), "brake", Vector2(112, 72))
-	_add_control(layer, "GAS", Vector2(-158, -105), "gas", Vector2(112, 72))
-	_add_control(layer, "NITRO", Vector2(-220, -184), "nitro", Vector2(112, 62))
+	# Large thumb controls: steering on the left, pedals on the right.
+	_add_control(layer, "◀", Vector2(24, -112), "left", Vector2(88, 88))
+	_add_control(layer, "▶", Vector2(122, -112), "right", Vector2(88, 88))
+	_add_control(layer, "BRAKE", Vector2(-222, -112), "brake", Vector2(96, 88))
+	_add_control(layer, "ACCEL", Vector2(-116, -112), "gas", Vector2(104, 88))
+	_add_control(layer, "NITRO", Vector2(-170, -212), "nitro", Vector2(112, 76))
 
 func _label(parent: Control, value: String, size: int, color: Color) -> Label:
 	var label := Label.new()
@@ -293,7 +294,10 @@ func _add_control(layer: CanvasLayer, caption: String, offset: Vector2, action: 
 	button.anchor_top = 1.0
 	button.anchor_bottom = 1.0
 	button.position = offset
-	button.add_theme_font_size_override("font_size", 19)
+	button.add_theme_font_size_override("font_size", 18 if action in ["left", "right"] else 15)
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_filter = Control.MOUSE_FILTER_STOP
+	button.z_index = 5
 	var skin := StyleBoxFlat.new()
 	skin.bg_color = Color(0.015, 0.045, 0.09, 0.82)
 	skin.border_color = CYAN if action in ["left", "right"] else PINK
@@ -303,6 +307,10 @@ func _add_control(layer: CanvasLayer, caption: String, offset: Vector2, action: 
 	skin.corner_radius_bottom_left = 14
 	skin.corner_radius_bottom_right = 14
 	button.add_theme_stylebox_override("normal", skin)
+	var pressed_skin := skin.duplicate() as StyleBoxFlat
+	pressed_skin.bg_color = Color(0.0, 0.28, 0.42, 0.96) if action in ["left", "right", "gas"] else Color(0.38, 0.025, 0.12, 0.96)
+	button.add_theme_stylebox_override("pressed", pressed_skin)
+	button.add_theme_stylebox_override("hover", pressed_skin)
 	layer.add_child(button)
 	button.button_down.connect(func(): _set_action(action, true))
 	button.button_up.connect(func(): _set_action(action, false))
@@ -376,9 +384,9 @@ func _physics_process(delta: float) -> void:
 	var braking := brake_pressed or key_brake
 	var turning := float(right_pressed or key_right) - float(left_pressed or key_left)
 	if accelerating:
-		speed = minf(speed + 27.0 * delta, MAX_SPEED)
+		speed = move_toward(speed, MAX_SPEED, 18.0 * delta)
 	else:
-		speed = move_toward(speed, 0.0, 4.0 * delta)
+		speed = move_toward(speed, 0.0, 1.7 * delta)
 	if braking:
 		speed = move_toward(speed, 0.0, 48.0 * delta)
 	if nitro_pressed and nitro > 0.0 and speed > 5.0:
@@ -386,10 +394,13 @@ func _physics_process(delta: float) -> void:
 		nitro = maxf(nitro - 32.0 * delta, 0.0)
 	else:
 		nitro = minf(nitro + 8.0 * delta, 100.0)
-	steer = move_toward(steer, turning, 4.5 * delta)
-	car.position.x = clampf(car.position.x + steer * (3.0 + speed * 0.018) * delta, -5.3, 5.3)
-	car.rotation_degrees.y = lerpf(car.rotation_degrees.y, -steer * 10.0, delta * 5.0)
-	car.rotation_degrees.z = lerpf(car.rotation_degrees.z, -steer * 5.0, delta * 5.0)
+	# Progressive steering: smooth input, stronger response as speed rises.
+	steer = move_toward(steer, turning, (3.2 if turning != 0.0 else 4.8) * delta)
+	var steering_strength := lerpf(0.65, 1.65, clampf(speed / MAX_SPEED, 0.0, 1.0))
+	car.position.x = clampf(car.position.x + steer * steering_strength * delta * (2.0 + speed * 0.035), -5.35, 5.35)
+	var steering_angle := -steer * lerpf(5.0, 13.0, clampf(speed / MAX_SPEED, 0.0, 1.0))
+	car.rotation_degrees.y = lerpf(car.rotation_degrees.y, steering_angle, delta * 3.8)
+	car.rotation_degrees.z = lerpf(car.rotation_degrees.z, -steer * 7.0, delta * 4.2)
 	var travel := speed * delta * 0.34
 	car.position.z -= travel
 	distance += travel
@@ -400,8 +411,9 @@ func _physics_process(delta: float) -> void:
 			rival.position.x = [-4.5, 0.0, 4.5][randi() % 3]
 		if absf(rival.position.z - car.position.z) < 3.0 and absf(rival.position.x - car.position.x) < 1.7:
 			speed = maxf(speed * 0.55, 12.0)
-	camera.position.x = lerpf(camera.position.x, car.position.x * 0.22, delta * 2.8)
-	camera.position.y = 5.3 + sin(race_time * 7.0) * minf(speed / 150.0, 0.22)
+	camera.position.x = lerpf(camera.position.x, car.position.x * 0.34, delta * 2.0)
+	camera.position.y = 5.3 + sin(race_time * 7.0) * minf(speed / 150.0, 0.16)
+	camera.fov = lerpf(camera.fov, 72.0 + speed * 0.11, delta * 1.8)
 	speed_label.text = "SPEED  %03d km/h" % int(speed * 3.6)
 	distance_label.text = "DISTANCE  %.2f km" % (distance / 1000.0)
 	time_label.text = "TIME  %02d:%02d" % [int(race_time) / 60, int(race_time) % 60]
