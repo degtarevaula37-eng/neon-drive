@@ -38,7 +38,9 @@ namespace NeonDrive.Editor
             roadMaterial.SetTexture("_MainTex", AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/Asphalt_Albedo.png")); roadMaterial.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/Asphalt_Albedo.png"));
             roadMaterial.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/Asphalt_Normal.png"));
             roadMaterial.EnableKeyword("_NORMALMAP"); roadMaterial.SetFloat("_Metallic", .08f); roadMaterial.SetFloat("_Glossiness", .38f); roadMaterial.SetFloat("_Smoothness", .38f);
-            var normalImporter = AssetImporter.GetAtPath(Root + "/Textures/Asphalt_Normal.png") as TextureImporter;\n            if (normalImporter != null) { normalImporter.textureType = TextureImporterType.NormalMap; normalImporter.SaveAndReimport(); }\n            var road = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var normalImporter = AssetImporter.GetAtPath(Root + "/Textures/Asphalt_Normal.png") as TextureImporter;
+            if (normalImporter != null) { normalImporter.textureType = TextureImporterType.NormalMap; normalImporter.SaveAndReimport(); }
+            var road = GameObject.CreatePrimitive(PrimitiveType.Cube);
             road.name = "Road_Track"; road.transform.position = new Vector3(0, -.2f, 25); road.transform.localScale = new Vector3(16, .35f, 180);
             road.GetComponent<Renderer>().sharedMaterial = roadMaterial;
 
@@ -146,7 +148,13 @@ namespace NeonDrive.Editor
             var textRect = textGo.GetComponent<RectTransform>(); textRect.anchorMin = Vector2.zero; textRect.anchorMax = Vector2.one; textRect.offsetMin = Vector2.zero; textRect.offsetMax = Vector2.zero;
         }
 
-        private static Shader FindLitShader()\n        {\n            Shader shader = Shader.Find("Universal Render Pipeline/Lit");\n            return shader != null ? shader : Shader.Find("Standard");\n        }\n\n        private static void SaveTexture(Texture2D texture, string path)
+        private static Shader FindLitShader()
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            return shader != null ? shader : Shader.Find("Standard");
+        }
+
+        private static void SaveTexture(Texture2D texture, string path)
         {
             File.WriteAllBytes(path, texture.EncodeToPNG());
             Object.DestroyImmediate(texture);
