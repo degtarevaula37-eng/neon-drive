@@ -210,8 +210,20 @@ func _build_traffic() -> void:
 		rival.name = "Rival %d" % (i + 1)
 		rival.position = Vector3([-4.5, 0.0, 4.5][i % 3], 0.15, -42.0 - float(i) * 34.0)
 		add_child(rival)
-		_create_car_model(rival, colors[i], false)
+		_create_rival_visual(rival, colors[i])
 		traffic.append(rival)
+
+func _create_rival_visual(parent: Node3D, paint: Color) -> void:
+	var asset_path := "res://Assets/Vehicles/spectral_gt_rs_game_ready.glb"
+	if ResourceLoader.exists(asset_path):
+		var packed := load(asset_path) as PackedScene
+		if packed != null:
+			var visual := packed.instantiate()
+			visual.name = "Rival sports car"
+			visual.rotation_degrees.y = 90.0
+			parent.add_child(visual)
+			return
+	_create_car_model(parent, paint, false)
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
