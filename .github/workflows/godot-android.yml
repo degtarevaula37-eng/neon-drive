@@ -56,7 +56,7 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p GodotProject/Assets/Vehicles
-          curl -fL --retry 3 "https://raw.githubusercontent.com/JaronKBragg7337/spectral-gt-rs/main/spectral_gt_rs_game_ready.glb" -o GodotProject/Assets/Vehicles/spectral_gt_rs_game_ready.glb
+          wget -q --tries=3 "https://raw.githubusercontent.com/JaronKBragg7337/spectral-gt-rs/main/spectral_gt_rs_game_ready.glb" -O GodotProject/Assets/Vehicles/spectral_gt_rs_game_ready.glb
           test "$(stat -c%s GodotProject/Assets/Vehicles/spectral_gt_rs_game_ready.glb)" -gt 1000000
       - name: Import and validate project
         shell: bash
