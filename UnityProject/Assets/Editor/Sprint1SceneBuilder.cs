@@ -162,28 +162,5 @@ namespace NeonDrive.Editor
         }
     }
 
-    public sealed class CarInputBridge : MonoBehaviour
-    {
-        public ArcadeCarController Controller;
-        public MobileInputManager Input;
-        private void Update()
-        {
-            if (Controller != null && Input != null)
-                Controller.SetInput(Input.Gas, Input.FootBrake, Input.Steering, Input.Handbrake, Input.Nitro);
-        }
-    }
-
-    public sealed class FollowCarCamera : MonoBehaviour
-    {
-        public Transform Target;
-        public Vector3 Offset = new Vector3(0, 4.5f, 8f);
-        private void LateUpdate()
-        {
-            if (Target == null) return;
-            Vector3 desired = Target.TransformPoint(Offset);
-            transform.position = Vector3.Lerp(transform.position, desired, Time.deltaTime * 5f);
-            transform.LookAt(Target.position + Vector3.up * .8f);
-        }
-    }
 }
 #endif
