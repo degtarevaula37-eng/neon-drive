@@ -52,9 +52,7 @@ jobs:
         run: |
           set -euxo pipefail
           godot --headless --path GodotProject --editor --quit
-          mkdir -p GodotProject/android/build
-          unzip -q "$HOME/.local/share/godot/export_templates/4.3.stable/android_source.zip" -d GodotProject/android/build
-          test -f GodotProject/android/build/build.gradle
+          test -s "$HOME/.local/share/godot/export_templates/4.3.stable/android_debug.apk"
       - name: Export Android APK
         shell: bash
         run: |
