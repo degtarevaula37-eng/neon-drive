@@ -42,7 +42,7 @@ namespace NeonDrive.Editor
             road.name = "Road_Track"; road.transform.position = new Vector3(0, -.2f, 25); road.transform.localScale = new Vector3(16, .35f, 180);
             road.GetComponent<Renderer>().sharedMaterial = roadMaterial;
 
-            var lineMaterial = new Material(Shader.Find("Standard")) { color = new Color(.9f, .92f, .82f), emissionColor = new Color(.08f, .08f, .06f) };
+            var lineMaterial = new Material(Shader.Find("Standard")); lineMaterial.color = new Color(.9f, .92f, .82f); lineMaterial.SetColor("_EmissionColor", new Color(.08f, .08f, .06f));
             for (int z = -60; z < 110; z += 12)
             {
                 var line = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -65,7 +65,7 @@ namespace NeonDrive.Editor
             controller.RearRightVisual = car.transform.Find("WheelVisual_RR");
             controller.Layout = DriveLayout.RearWheelDrive;
             var driver = car.AddComponent<CarInputBridge>();
-            driver.Controller = controller; driver.Input = input;
+            driver.Controller = controller; driver.InputManager = input;
 
             BuildHud(inputObject);
             var cameraObject = new GameObject("Main Camera");
