@@ -1,0 +1,1 @@
+import type { CapacitorConfig } from '@capacitor/cli'; const config: CapacitorConfig = { appId: 'com.neondrive.game', appName: 'NEON DRIVE', webDir: 'dist' }; export default config;
