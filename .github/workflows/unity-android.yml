@@ -1,0 +1,41 @@
+name: Build Unity Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'UnityProject/**'
+      - '.github/workflows/unity-android.yml'
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Unity Android ARM64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: UnityProject
+          unityVersion: 2022.3.62f1
+          targetPlatform: Android
+          buildsPath: Builds
+          buildMethod: NeonDrive.Editor.AndroidBuild.BuildAndroid
+          androidAppBundle: false
+          allowDirtyBuild: true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-drive-unity-android
+          path: UnityProject/Builds/Android/NeonDrive.apk
+          if-no-files-found: error
+          retention-days: 14
