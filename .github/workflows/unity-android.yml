@@ -29,7 +29,6 @@ jobs:
           targetPlatform: Android
           buildsPath: Builds
           buildMethod: NeonDrive.Editor.AndroidBuild.BuildAndroid
-          androidAppBundle: false
           allowDirtyBuild: true
 
       - name: Upload APK
