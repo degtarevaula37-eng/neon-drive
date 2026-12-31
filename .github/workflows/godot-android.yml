@@ -33,7 +33,9 @@ jobs:
           JAVA_HOME="$(dirname "$(dirname "$JAVA_BIN")")"
           echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
           test -d "$ANDROID_HOME"
+          set +o pipefail
           yes | sdkmanager --licenses >/dev/null
+          set -o pipefail
           sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
           mkdir -p "$HOME/.config/godot"
           cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
