@@ -59,12 +59,12 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          godot --headless --path GodotProject --export-debug "Android" GodotProject/Builds/NeonDrive-Godot.apk
-          test -s Builds/NeonDrive-Godot.apk
+          godot --headless --path GodotProject --export-debug "Android" Builds/NeonDrive-Godot.apk
+          test -s GodotProject/Builds/NeonDrive-Godot.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: neon-drive-godot-apk
-          path: Builds/NeonDrive-Godot.apk
+          path: GodotProject/Builds/NeonDrive-Godot.apk
           if-no-files-found: error
           retention-days: 14
