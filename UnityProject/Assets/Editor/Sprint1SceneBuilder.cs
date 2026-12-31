@@ -34,11 +34,11 @@ namespace NeonDrive.Editor
             RenderSettings.ambientEquatorColor = new Color(.12f, .14f, .2f);
             RenderSettings.ambientGroundColor = new Color(.035f, .04f, .06f);
 
-            var roadMaterial = new Material(Shader.Find("Standard")) { name = "MAT_Asphalt_PBR" };
-            roadMaterial.SetTexture("_MainTex", AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/Asphalt_Albedo.png"));
+            var roadMaterial = new Material(FindLitShader()) { name = "MAT_Asphalt_PBR" };
+            roadMaterial.SetTexture("_MainTex", AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/Asphalt_Albedo.png")); roadMaterial.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/Asphalt_Albedo.png"));
             roadMaterial.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/Asphalt_Normal.png"));
-            roadMaterial.EnableKeyword("_NORMALMAP"); roadMaterial.SetFloat("_Metallic", .08f); roadMaterial.SetFloat("_Glossiness", .38f);
-            var road = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            roadMaterial.EnableKeyword("_NORMALMAP"); roadMaterial.SetFloat("_Metallic", .08f); roadMaterial.SetFloat("_Glossiness", .38f); roadMaterial.SetFloat("_Smoothness", .38f);
+            var normalImporter = AssetImporter.GetAtPath(Root + "/Textures/Asphalt_Normal.png") as TextureImporter;\n            if (normalImporter != null) { normalImporter.textureType = TextureImporterType.NormalMap; normalImporter.SaveAndReimport(); }\n            var road = GameObject.CreatePrimitive(PrimitiveType.Cube);
             road.name = "Road_Track"; road.transform.position = new Vector3(0, -.2f, 25); road.transform.localScale = new Vector3(16, .35f, 180);
             road.GetComponent<Renderer>().sharedMaterial = roadMaterial;
 
@@ -92,13 +92,13 @@ namespace NeonDrive.Editor
             var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
             body.name = "Body"; body.transform.SetParent(car.transform, false);
             body.transform.localPosition = new Vector3(0, .58f, 0); body.transform.localScale = new Vector3(1.9f, .55f, 3.8f);
-            var paint = new Material(Shader.Find("Standard")); paint.color = new Color(.02f, .65f, .78f); paint.SetFloat("_Metallic", .72f); paint.SetFloat("_Glossiness", .88f);
+            var paint = new Material(Shader.Find("Standard")); paint.color = new Color(.02f, .65f, .78f); paint.SetFloat("_Metallic", .72f); paint.SetFloat("_Glossiness", .88f); paint.SetFloat("_Smoothness", .88f);
             body.GetComponent<Renderer>().sharedMaterial = paint;
 
             var cabin = GameObject.CreatePrimitive(PrimitiveType.Cube);
             cabin.name = "Cabin"; cabin.transform.SetParent(car.transform, false);
             cabin.transform.localPosition = new Vector3(0, 1.12f, .05f); cabin.transform.localScale = new Vector3(1.45f, .62f, 1.7f);
-            var glassMaterial = new Material(Shader.Find("Standard")); glassMaterial.color = new Color(.04f, .1f, .16f); glassMaterial.SetFloat("_Metallic", .35f); glassMaterial.SetFloat("_Glossiness", .9f); cabin.GetComponent<Renderer>().sharedMaterial = glassMaterial;
+            var glassMaterial = new Material(Shader.Find("Standard")); glassMaterial.color = new Color(.04f, .1f, .16f); glassMaterial.SetFloat("_Metallic", .35f); glassMaterial.SetFloat("_Glossiness", .9f); glassMaterial.SetFloat("_Smoothness", .9f); cabin.GetComponent<Renderer>().sharedMaterial = glassMaterial;
 
             Vector3[] positions = { new Vector3(-.98f, .35f, -1.22f), new Vector3(.98f, .35f, -1.22f), new Vector3(-.98f, .35f, 1.22f), new Vector3(.98f, .35f, 1.22f) };
             string[] suffix = { "FL", "FR", "RL", "RR" };
@@ -111,7 +111,7 @@ namespace NeonDrive.Editor
                 visual.name = "WheelVisual_" + suffix[i]; visual.transform.SetParent(car.transform, false);
                 visual.transform.localPosition = positions[i]; visual.transform.localRotation = Quaternion.Euler(0, 0, 90);
                 visual.transform.localScale = new Vector3(.72f, .22f, .72f);
-                var tireMaterial = new Material(Shader.Find("Standard")); tireMaterial.color = new Color(.055f, .06f, .075f); tireMaterial.SetFloat("_Glossiness", .3f); visual.GetComponent<Renderer>().sharedMaterial = tireMaterial;
+                var tireMaterial = new Material(Shader.Find("Standard")); tireMaterial.color = new Color(.055f, .06f, .075f); tireMaterial.SetFloat("_Glossiness", .3f); tireMaterial.SetFloat("_Smoothness", .3f); visual.GetComponent<Renderer>().sharedMaterial = tireMaterial;
                 Object.DestroyImmediate(visual.GetComponent<Collider>());
             }
             return car;
@@ -146,7 +146,7 @@ namespace NeonDrive.Editor
             var textRect = textGo.GetComponent<RectTransform>(); textRect.anchorMin = Vector2.zero; textRect.anchorMax = Vector2.one; textRect.offsetMin = Vector2.zero; textRect.offsetMax = Vector2.zero;
         }
 
-        private static void SaveTexture(Texture2D texture, string path)
+        private static Shader FindLitShader()\n        {\n            Shader shader = Shader.Find("Universal Render Pipeline/Lit");\n            return shader != null ? shader : Shader.Find("Standard");\n        }\n\n        private static void SaveTexture(Texture2D texture, string path)
         {
             File.WriteAllBytes(path, texture.EncodeToPNG());
             Object.DestroyImmediate(texture);
