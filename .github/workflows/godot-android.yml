@@ -33,6 +33,8 @@ jobs:
           JAVA_HOME="$(dirname "$(dirname "$JAVA_BIN")")"
           echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
           test -d "$ANDROID_HOME"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
           mkdir -p "$HOME/.config/godot"
           cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
           [gd_resource type="EditorSettings" format=3]
@@ -48,6 +50,9 @@ jobs:
         run: |
           set -euxo pipefail
           godot --headless --path GodotProject --editor --quit
+          mkdir -p GodotProject/android/build
+          unzip -q "$HOME/.local/share/godot/export_templates/4.3.stable/android_source.zip" -d GodotProject/android/build
+          test -f GodotProject/android/build/build.gradle
       - name: Export Android APK
         shell: bash
         run: |
