@@ -19,7 +19,7 @@ namespace NeonDrive.Editor
             PlayerSettings.companyName = "Neon Drive Studio";
             PlayerSettings.applicationIdentifier = "com.neondrive.racing";
             PlayerSettings.bundleVersion = "0.2.0";
-            PlayerSettings.Android.minSdkVersion = Android最低Sdk();
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             var options = new BuildPlayerOptions
@@ -33,11 +33,6 @@ namespace NeonDrive.Editor
             if (report.summary.result != BuildResult.Succeeded)
                 throw new System.Exception("Android build failed: " + report.summary.result);
             Debug.Log("NEON DRIVE APK created: " + Path.GetFullPath(output));
-        }
-
-        private static Android最低Sdk Android最低Sdk()
-        {
-            return Android最低Sdk.AndroidApiLevel23;
         }
     }
 }
