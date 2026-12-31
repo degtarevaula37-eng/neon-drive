@@ -46,7 +46,7 @@ jobs:
           EOF
           mkdir -p "$HOME/.android"
           keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          mkdir -p Builds
+          mkdir -p GodotProject/Builds
       - name: Import and validate project
         shell: bash
         run: |
@@ -59,7 +59,7 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          godot --headless --path GodotProject --export-debug "Android" Builds/NeonDrive-Godot.apk
+          godot --headless --path GodotProject --export-debug "Android" GodotProject/Builds/NeonDrive-Godot.apk
           test -s Builds/NeonDrive-Godot.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
