@@ -94,6 +94,15 @@ func _build_environment() -> void:
 	env.glow_intensity = 0.65
 	env_node.environment = env
 	add_child(env_node)
+	# Large 3D ground plane gives the city a continuous horizon and road shadow base.
+	var ground_mesh := PlaneMesh.new()
+	ground_mesh.size = Vector2(4000.0, 4000.0)
+	var ground := MeshInstance3D.new()
+	ground.name = "Night city ground"
+	ground.mesh = ground_mesh
+	ground.position = Vector3(0, -0.46, -850)
+	ground.material_override = _material(Color(0.012, 0.018, 0.035), 0.0, 0.05, 0.95)
+	add_child(ground)
 	var moon := DirectionalLight3D.new()
 	moon.rotation_degrees = Vector3(-48, -28, 0)
 	moon.light_color = Color(0.55, 0.65, 1.0)
@@ -125,6 +134,18 @@ func _build_road() -> void:
 			_box(lamp, "Lamp post", Vector3(0, 2.4, 0), Vector3(0.12, 4.8, 0.12), curb)
 			_box(lamp, "Lamp arm", Vector3(-side * 0.5, 4.7, 0), Vector3(1.0, 0.1, 0.1), curb)
 			_box(lamp, "Lamp glow", Vector3(-side * 0.9, 4.62, 0), Vector3(0.65, 0.12, 0.45), _material(CYAN if side < 0 else PINK, 2.5))
+	# Repeating overhead gantries add depth and a recognizable race circuit silhouette.
+	for z in range(-1740, 0, 150):
+		var gate := Node3D.new()
+		gate.name = "Track gantry"
+		gate.position = Vector3(0, 0, float(z))
+		add_child(gate)
+		_box(gate, "Left support", Vector3(-7.8, 5.0, 0), Vector3(0.28, 10.0, 0.42), curb)
+		_box(gate, "Right support", Vector3(7.8, 5.0, 0), Vector3(0.28, 10.0, 0.42), curb)
+		_box(gate, "Overhead beam", Vector3(0, 9.8, 0), Vector3(15.8, 0.42, 0.55), _material(Color(0.025, 0.045, 0.09), 0.2, 0.45))
+		_box(gate, "Neon gate strip", Vector3(0, 9.48, 0), Vector3(12.0, 0.08, 0.58), _material(CYAN, 2.2))
+		for lamp_x in [-4.5, -2.25, 0.0, 2.25, 4.5]:
+			_box(gate, "Gate light", Vector3(lamp_x, 9.15, 0), Vector3(0.55, 0.12, 0.32), _material(PINK if lamp_x < 0 else CYAN, 2.0))
 
 func _build_city() -> void:
 	var rng := RandomNumberGenerator.new()
