@@ -1,6 +1,6 @@
 package app.xiaomi.russetup;
 
 interface IUserService {
-    void destroy() = 16777114;
+    void destroy();
     String runTask(String task);
 }
