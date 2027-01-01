@@ -37,6 +37,12 @@ public class UserService extends IUserService.Stub {
             case "kernel":
                 command = new String[]{"uname","-a"};
                 break;
+            case "locale":
+                command = new String[]{"sh","-c","echo 'Язык системы:'; getprop persist.sys.locale; echo 'Язык Android:'; getprop persist.sys.language; echo 'Регион:'; getprop persist.sys.country; echo 'Часовой пояс:'; getprop persist.sys.timezone; date"};
+                break;
+            case "storage":
+                command = new String[]{"sh","-c","df -h /data /storage/emulated/0 2>&1"};
+                break;
             default:
                 throw new IllegalArgumentException("Unknown diagnostic task");
         }
