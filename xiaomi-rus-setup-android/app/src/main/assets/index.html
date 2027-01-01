@@ -134,7 +134,7 @@ function callToolTask(task){
 }
 function getToolPackage(){
   const p=document.getElementById('toolPkg').value.trim();
-  return /^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+$/.test(p)?p:null;
+  return /^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+$/.test(p)?p:null;
 }
 document.getElementById('pkgInspect').onclick=()=>{const p=getToolPackage();if(!p){alert('Введи корректное имя пакета.');return;}callToolTask('inspect|'+p);};
 document.getElementById('pkgDisable').onclick=()=>{const p=getToolPackage();if(!p){alert('Введи корректное имя пакета.');return;}if(confirm('Отключить стороннее приложение '+p+'? Это может нарушить его работу. Системные пакеты защищены.'))callToolTask('disable|'+p);};
