@@ -42,7 +42,11 @@ public class MainActivity extends Activity {
     private final Shizuku.OnRequestPermissionResultListener permissionListener =
         (requestCode, grantResult) -> {
             if (requestCode == REQUEST_CODE) {
-                if (grantResult == PackageManager.PERMISSION_GRANTED) bindUserService();
+                boolean granted = grantResult == PackageManager.PERMISSION_GRANTED;
+                main.post(() -> {
+                    if (web != null) web.evaluateJavascript("window.onShizukuPermission(" + granted + ")", null);
+                });
+                if (granted) bindUserService();
                 else notifyWeb("Разрешение Shizuku не выдано.");
             }
         };
