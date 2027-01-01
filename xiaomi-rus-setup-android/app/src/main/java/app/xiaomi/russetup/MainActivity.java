@@ -9,11 +9,13 @@ import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.JavascriptInterface;
 import android.content.Intent;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.IBinder;
+import android.os.RemoteException;
 import rikka.shizuku.Shizuku;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONObject;
@@ -23,16 +25,33 @@ public class MainActivity extends Activity {
     private WebView web;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private volatile IUserService userService;
+    private Shizuku.UserServiceArgs serviceArgs;
+
+    private final ServiceConnection serviceConnection = new ServiceConnection() {
+        @Override public void onServiceConnected(ComponentName name, IBinder binder) {
+            userService = IUserService.Stub.asInterface(binder);
+            notifyWeb("Подключено к Shizuku. Диагностика доступна.");
+        }
+        @Override public void onServiceDisconnected(ComponentName name) {
+            userService = null;
+            notifyWeb("Связь с Shizuku потеряна. Проверь, запущена ли служба.");
+        }
+    };
 
     private final Shizuku.OnRequestPermissionResultListener permissionListener =
         (requestCode, grantResult) -> {
             if (requestCode == REQUEST_CODE) {
-                final boolean granted = grantResult == PackageManager.PERMISSION_GRANTED;
-                main.post(() -> {
-                    if (web != null) web.evaluateJavascript("window.onShizukuPermission(" + granted + ")", null);
-                });
+                if (grantResult == PackageManager.PERMISSION_GRANTED) bindUserService();
+                else notifyWeb("Разрешение Shizuku не выдано.");
             }
         };
+
+    private void notifyWeb(String message) {
+        main.post(() -> {
+            if (web != null) web.evaluateJavascript("window.onShizukuMessage(" + JSONObject.quote(message) + ")", null);
+        });
+    }
 
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,19 +72,41 @@ public class MainActivity extends Activity {
         });
         setContentView(web);
         Shizuku.addRequestPermissionResultListener(permissionListener);
+        serviceArgs = new Shizuku.UserServiceArgs(new ComponentName(getPackageName(), UserService.class.getName()))
+            .tag("xiaomi-rus-setup").daemon(false);
         web.loadUrl("file:///android_asset/index.html");
+        if (Shizuku.pingBinder() && hasShizukuPermission()) bindUserService();
+    }
+
+    private boolean hasShizukuPermission() {
+        try {
+            return Shizuku.pingBinder() && !Shizuku.isPreV11()
+                && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED;
+        } catch (Exception e) { return false; }
+    }
+
+    private void bindUserService() {
+        if (!hasShizukuPermission()) {
+            notifyWeb("Сначала запусти Shizuku и выдай разрешение приложению.");
+            return;
+        }
+        try {
+            Shizuku.bindUserService(serviceArgs, serviceConnection);
+            notifyWeb("Подключаю диагностический модуль…");
+        } catch (Exception e) {
+            notifyWeb("Не удалось подключить модуль Shizuku: " + e.getMessage());
+        }
     }
 
     @Override protected void onDestroy() {
         Shizuku.removeRequestPermissionResultListener(permissionListener);
+        try {
+            if (serviceArgs != null && userService != null) Shizuku.unbindUserService(serviceArgs, serviceConnection, true);
+        } catch (Exception ignored) {}
+        userService = null;
         worker.shutdownNow();
         if (web != null) web.removeJavascriptInterface("XiaomiNative");
         super.onDestroy();
-    }
-
-    private boolean hasShizukuPermission() {
-        return Shizuku.pingBinder() && !Shizuku.isPreV11()
-            && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED;
     }
 
     private class NativeBridge {
@@ -79,9 +120,10 @@ public class MainActivity extends Activity {
                 o.put("running", running);
                 o.put("granted", granted);
                 o.put("uid", uid);
+                o.put("service", userService != null);
                 return o.toString();
             } catch (Exception e) {
-                return "{\"running\":false,\"granted\":false,\"error\":\"Shizuku недоступен\"}";
+                return "{\"running\":false,\"granted\":false,\"service\":false}";
             }
         }
 
@@ -89,14 +131,14 @@ public class MainActivity extends Activity {
             main.post(() -> {
                 try {
                     if (!Shizuku.pingBinder()) {
-                        if (web != null) web.evaluateJavascript("window.onShizukuMessage('Служба Shizuku не запущена. Запусти её в приложении Shizuku.')", null);
+                        notifyWeb("Служба Shizuku не запущена. Запусти её в приложении Shizuku.");
                     } else if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
-                        if (web != null) web.evaluateJavascript("window.onShizukuPermission(true)", null);
+                        bindUserService();
                     } else {
                         Shizuku.requestPermission(REQUEST_CODE);
                     }
                 } catch (Exception e) {
-                    if (web != null) web.evaluateJavascript("window.onShizukuMessage('Не удалось запросить разрешение Shizuku.')", null);
+                    notifyWeb("Не удалось запросить разрешение Shizuku.");
                 }
             });
         }
@@ -106,41 +148,9 @@ public class MainActivity extends Activity {
                 String result;
                 try {
                     if (!hasShizukuPermission()) throw new SecurityException("Сначала запусти Shizuku и выдай разрешение приложению.");
-                    String[] command;
-                    switch (task) {
-                        case "device":
-                            command = new String[]{"sh","-c","getprop ro.product.model; getprop ro.product.device; getprop ro.build.version.incremental; getprop ro.build.version.release"};
-                            break;
-                        case "google":
-                            command = new String[]{"sh","-c","for p in com.google.android.gms com.android.vending com.google.android.gsf com.google.android.gsf.login; do echo \"$p\"; pm path \"$p\" 2>&1; done"};
-                            break;
-                        case "apps":
-                            command = new String[]{"sh","-c","pm list packages -3"};
-                            break;
-                        case "boot":
-                            command = new String[]{"sh","-c","getprop ro.boot.flash.locked; getprop ro.boot.verifiedbootstate; getprop ro.boot.vbmeta.device_state"};
-                            break;
-                        case "battery":
-                            command = new String[]{"sh","-c","dumpsys battery"};
-                            break;
-                        case "kernel":
-                            command = new String[]{"uname","-a"};
-                            break;
-                        default:
-                            throw new IllegalArgumentException("Неизвестная диагностическая операция.");
-                    }
-                    Process p = Shizuku.newProcess(command, null, null);
-                    StringBuilder out = new StringBuilder();
-                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
-                        String line;
-                        while ((line = reader.readLine()) != null && out.length() < 24000) out.append(line).append('\n');
-                    }
-                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(p.getErrorStream()))) {
-                        String line;
-                        while ((line = reader.readLine()) != null && out.length() < 26000) out.append(line).append('\n');
-                    }
-                    int exit = p.waitFor();
-                    result = out.length() == 0 ? "Команда выполнена. Код: " + exit : out.toString();
+                    IUserService service = userService;
+                    if (service == null) throw new IllegalStateException("Модуль Shizuku подключается. Подожди пару секунд и повтори.");
+                    result = service.runTask(task);
                 } catch (Exception e) {
                     result = "Ошибка: " + e.getMessage();
                 }
