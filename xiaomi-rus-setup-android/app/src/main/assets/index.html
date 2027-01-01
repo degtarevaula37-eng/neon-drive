@@ -1,14 +1,61 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e1b"><title>HyperOS RU Toolkit</title>
 <style>
-:root{color-scheme:dark;--bg:#090e1b;--panel:#121b2c;--panel2:#17243a;--line:#263752;--muted:#9aabc5;--txt:#f2f6ff;--lime:#c5f36a;--blue:#83b9ff;--amber:#ffd27a;--red:#ff8c8c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#29456a 0,transparent 38%),var(--bg);color:var(--txt);font:15px/1.6 system-ui,-apple-system,sans-serif}.wrap{max-width:1120px;margin:auto;padding:20px 15px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-weight:850;letter-spacing:.2px}.chip{border:1px solid #435674;border-radius:99px;padding:5px 10px;color:#cbd8ed;font-size:12px}.hero{padding:28px;border:1px solid #334966;border-radius:25px;background:linear-gradient(130deg,#1d3554,#111b2e 72%);box-shadow:0 16px 55px #0005}.eyebrow{color:var(--lime);font-weight:800;font-size:11px;letter-spacing:1.7px;text-transform:uppercase}h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:10px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 5px}p{color:#c3d0e4;margin:6px 0 12px}.muted,.small{color:var(--muted);font-size:13px}.progress{height:8px;background:#2c3c56;border-radius:9px;overflow:hidden;margin:20px 0 7px}.bar{height:100%;width:0;background:var(--lime);transition:width .2s}.progressline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.nav{display:flex;gap:8px;overflow:auto;padding:16px 0 4px}.nav button{white-space:nowrap}.nav button.active{background:var(--lime);color:#14200a;border-color:var(--lime)}button,.btn{border:1px solid #425675;border-radius:12px;background:#22334e;color:#f5f8ff;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}button.primary{background:var(--lime);color:#15210b;border-color:var(--lime)}button:active{transform:translateY(1px)}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.8fr);gap:15px;margin-top:14px}.panel,.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.stack{display:grid;gap:12px}.stephead{display:flex;gap:12px}.num{width:34px;height:34px;flex:none;border-radius:11px;background:#263a57;color:var(--lime);display:grid;place-items:center;font-weight:850}.check{display:flex;gap:9px;align-items:center;font-size:13px;color:#e0e9f8;margin-top:12px}.check input{width:18px;height:18px;accent-color:var(--lime)}.field{width:100%;border:1px solid #435675;background:#0a1322;color:var(--txt);padding:11px;border-radius:11px;font:inherit}.code{background:#070d17;border:1px solid #263752;border-radius:12px;padding:12px;color:#c9f49c;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;margin:10px 0}.warn,.good,.info{padding:12px 14px;border-radius:13px;font-size:13px;margin:10px 0}.warn{border:1px solid #745b2a;background:#342a18;color:#ffe4a3}.good{border:1px solid #315d49;background:#13291f;color:#b9f4d0}.info{border:1px solid #34557b;background:#14263c;color:#c9e2ff}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.link{display:block;color:#a8ceff;text-decoration:none;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.link b{display:block;color:#f3f7ff}.tab{display:none}.tab.active{display:block}.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat div{background:#0d1727;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;color:var(--lime);font-size:13px}.stat span{font-size:12px;color:var(--muted)}.item{padding:13px 0;border-bottom:1px solid #263650}.item:last-child{border:0}.tag{font-size:11px;color:var(--amber);font-weight:800}.hide{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}@media(max-width:780px){.grid{grid-template-columns:1fr}.hero{padding:21px}.stat{grid-template-columns:1fr 1fr}}
+:root{color-scheme:dark;--bg:#000;--panel:#242424;--muted:#a1a1a6;--txt:#f5f5f7}
+*{box-sizing:border-box}html{background:#000;scroll-behavior:smooth}
+body{margin:0;background:#000;color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.25px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 20px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 2px 22px}
+.brand{font-size:13px;font-weight:700;letter-spacing:1.25px;color:#b8b8bd}
+.chip{border:0;border-radius:20px;padding:6px 10px;background:#1d3826;color:#9be5a7;font-size:11px;font-weight:700}
+.hero{padding:10px 0 20px;border:0;border-radius:0;background:none;box-shadow:none}
+.eyebrow{font-size:12px;color:#a6a6ab;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+h1{font-size:38px;line-height:1.1;letter-spacing:-1.5px;font-weight:650;margin:8px 0 10px}
+h2{font-size:21px;letter-spacing:-.45px;font-weight:650;margin:0 0 14px}
+h3{font-size:17px;font-weight:650;letter-spacing:-.25px;margin:0 0 5px}
+p{color:#b4b4ba;margin:5px 0 12px;font-size:14px;line-height:1.48}
+.muted,.small{color:var(--muted);font-size:12px}
+.progress{height:4px;background:#444;border-radius:8px;overflow:hidden;margin:17px 0 7px}
+.bar{height:100%;width:0;background:#a5dc64;transition:width .2s}
+.progressline{display:flex;justify-content:space-between;color:#a1a1a6;font-size:12px}
+.nav{display:flex;gap:8px;overflow:auto;padding:0 0 14px;margin:0 -2px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{white-space:nowrap;flex:none;border-radius:22px;background:#242424;border:1px solid #333;color:#ddd;padding:9px 15px;font-size:13px;font-weight:650}
+.nav button.active{background:#eee;color:#171717;border-color:#eee}
+button,.btn{border:0;border-radius:14px;background:#3a3a3c;color:#f5f5f7;padding:11px 15px;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+button.primary{background:#e8e8e8;color:#161616}
+button:active{opacity:.78;transform:scale(.99)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
+.panel,.step{background:var(--panel);border:0;border-radius:25px;padding:20px}
+.stack{display:grid;gap:12px}.step{padding:18px 19px}
+.stephead{display:flex;gap:13px;align-items:flex-start}
+.num{width:34px;height:34px;flex:none;border-radius:11px;background:#393939;color:#f2f2f2;display:grid;place-items:center;font-size:14px;font-weight:750}
+.check{display:flex;gap:10px;align-items:center;font-size:13px;color:#e0e0e3;margin:14px 0 0 47px}
+.check input{width:18px;height:18px;accent-color:#a7e65b}
+.field{width:100%;border:1px solid #555;background:#171717;color:var(--txt);padding:13px;border-radius:13px;font:inherit}
+.code{background:#141414;border:1px solid #393939;border-radius:14px;padding:13px;color:#c9e6a3;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;margin:10px 0}
+.warn,.good,.info{padding:13px 15px;border-radius:15px;font-size:13px;margin:12px 0}
+.warn{border:1px solid #67502a;background:#342b1c;color:#f5d99e}.good{border:1px solid #315d49;background:#1c3025;color:#b9edc9}.info{border:1px solid #3b526c;background:#202d3b;color:#c9e2ff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.link{display:block;color:#a8ceff;text-decoration:none;padding:14px 0;border:0;border-bottom:1px solid #3c3c3c;border-radius:0;margin:0}
+.link:last-child{border-bottom:0}.link b{display:block;color:#f3f3f5;font-weight:600}.link .small{display:block;margin-top:3px}
+.tab{display:none}.tab.active{display:block}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat div{background:#303030;border:0;border-radius:15px;padding:13px}
+.stat b{display:block;color:#f4f4f5;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.stat span{font-size:12px;color:#aaa}
+.item{padding:14px 0;border-bottom:1px solid #3b3b3b}.item:last-child{border:0}
+.tag{font-size:11px;color:#b7b7bd;font-weight:750;letter-spacing:1px}
+.hide{display:none!important}footer{text-align:center;color:#777;font-size:11px;margin-top:24px;padding:0 12px}
+ol,ul{padding-left:22px;color:#c6c6ca;font-size:14px}li{margin:9px 0}hr{border-color:#3b3b3b!important}
+@media(min-width:700px){.wrap{padding-top:28px}.grid{grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr)}}
+@media(max-width:420px){.wrap{padding-left:15px;padding-right:15px}h1{font-size:34px}.panel{padding:17px}.stat{grid-template-columns:1fr 1fr}}
 </style></head><body><main class="wrap">
-<header class="top"><div class="brand">◈ HYPEROS RU TOOLKIT</div><span class="chip">Xiaomi · CN / RU</span></header>
-<section class="hero"><div class="eyebrow">Device companion · HyperOS 3 / 4</div><h1>Настрой китайский<br>HyperOS по-человечески.</h1><p>Пошаговая настройка русского языка, региона, Google, приложений, уведомлений и диагностики. Инструменты ничего не меняют на телефоне сами — команды только для чтения или копирования.</p><div class="progress"><div class="bar" id="bar"></div></div><div class="progressline"><span id="progressText">0 из 10 выполнено</span><span id="percent">0%</span></div></section>
+<header class="top"><div class="brand">XIAOMI · HYPEROS</div><span class="chip">CN · 4.0.5.0</span></header>
+<section class="hero"><div class="eyebrow">Моё устройство</div><h1>Настройки</h1><p>Первоначальная настройка Xiaomi 15 Ultra · китайская версия</p><div class="progress"><div class="bar" id="bar"></div></div><div class="progressline"><span id="progressText">0 из 10 выполнено</span><span id="percent">0%</span></div></section>
 <nav class="nav"><button class="active" data-tab="guide">Настройка</button><button data-tab="shizuku">Shizuku</button><button data-tab="diagnostics">Диагностика</button><button data-tab="apps">Приложения</button><button data-tab="boot">Загрузчик</button><button data-tab="tips">Полезное</button></nav>
 <section id="guide" class="tab active"><div class="grid"><div class="stack">
-<div class="panel"><div class="tag">ВАШ ПРОФИЛЬ</div><h2>Xiaomi 15 Ultra · xuanyuan</h2><div class="stat"><div><b>CNXM</b><span>Китайская ветка</span></div><div><b>HyperOS 4.0.5.0</b><span>Заявленная сборка</span></div><div><b>OS 4.0.5.0.XOACNXM.D02</b><span>Полный номер сборки</span></div><div><b>CN</b><span>Регион прошивки</span></div></div><div class="warn">Русский язык может отсутствовать в системной CN-прошивке. Смена региона не добавляет отсутствующие переводы. Не устанавливай чужую прошивку и не блокируй загрузчик на несовпадающей региональной сборке.</div></div>
+<div class="panel"><div class="tag">УСТРОЙСТВО</div><h2>Xiaomi 15 Ultra</h2><div class="stat"><div><b>CNXM</b><span>Китайская ветка</span></div><div><b>HyperOS 4.0.5.0</b><span>Заявленная сборка</span></div><div><b>OS 4.0.5.0.XOACNXM.D02</b><span>Полный номер сборки</span></div><div><b>CN</b><span>Регион прошивки</span></div></div><div class="warn">Русский язык может отсутствовать в системной CN-прошивке. Смена региона не добавляет отсутствующие переводы. Не устанавливай чужую прошивку и не блокируй загрузчик на несовпадающей региональной сборке.</div></div>
 <div class="step"><div class="stephead"><div class="num">01</div><div><h3>Резервная копия и безопасность</h3><p>Сохрани фото, чаты и документы. Убедись, что помнишь пароль Xiaomi Account и знаешь способ восстановления доступа.</p></div></div><label class="check"><input type="checkbox"> Резервная копия готова</label></div>
 <div class="step"><div class="stephead"><div class="num">02</div><div><h3>Проверить системный язык</h3><p>Настройки → Дополнительные настройки → Языки и ввод → Языки. Если Русский доступен — перемести его на первое место. Если его нет, не используй неизвестные «русификаторы» с root.</p></div></div><label class="check"><input type="checkbox"> Проверил список языков</label></div>
 <div class="step"><div class="stephead"><div class="num">03</div><div><h3>Регион, дата и время</h3><p>В настройках найди «Регион», выбери нужный регион, если он доступен. Включи автоматические дату, время и часовой пояс. Регион не меняет код прошивки CNXM.</p></div></div><label class="check"><input type="checkbox"> Регион и часовой пояс настроены</label></div>
