@@ -88,7 +88,7 @@ ol,ul{padding-left:22px;color:#c6c6ca;font-size:14px}li{margin:9px 0}hr{border-c
 <div class="item"><b>Батарея и ядро</b><div class="actions"><button class="shizukuTask" data-task="battery">Батарея</button><button class="shizukuTask" data-task="kernel">Ядро</button></div></div>
 <div class="item"><b>Язык, регион и часовой пояс</b><p>Показывает фактические системные параметры, не меняя их.</p><button class="shizukuTask" data-task="locale">Проверить язык и время</button></div>
 <div class="item"><b>Свободное место</b><p>Проверяет доступное хранилище.</p><button class="shizukuTask" data-task="storage">Проверить память</button></div>
-<h3>Результат</h3><pre id="shizukuOutput" class="code">Здесь появятся результаты диагностики.</pre>
+<h3>Результат</h3><pre id="shizukuOutputLegacy" class="code">Здесь появятся результаты диагностики.</pre>
 </div><aside class="panel"><h2>Первый запуск Shizuku</h2>
 <ol><li>Установи официальное приложение Shizuku.</li><li>Открой Настройки → Для разработчиков → Беспроводная отладка и включи её.</li><li>В Shizuku выбери запуск через беспроводную отладку и следуй его экранным инструкциям сопряжения.</li><li>Вернись сюда, нажми «Проверить подключение», затем «Выдать разрешение».</li><li>После перезагрузки Shizuku может потребоваться запустить заново.</li></ol>
 <div class="warn">Shizuku работает с правами ADB shell, а не с полными правами root. Android и HyperOS могут запрещать отдельные операции. Приложение не удаляет системные пакеты и не меняет загрузчик.</div>
@@ -114,12 +114,12 @@ document.getElementById('reset').onclick=()=>{if(confirm('Сбросить вс�
 // Native Shizuku bridge
 let shizukuCallId=0;
 function refreshShizuku(){
-  const el=document.getElementById('shizukuStatus');
+  const el=document.getElementById('shizukuStatus'); const top=document.getElementById('shizukuStatusTop');
   if(!window.XiaomiNative){el.textContent='Нативный модуль недоступен. Установи Android APK, а не открывай HTML в браузере.';return;}
   try{
     const s=JSON.parse(XiaomiNative.status());
     el.textContent=!s.running?'Shizuku не запущен. Запусти службу в приложении Shizuku.':(s.granted?'Подключено · разрешение выдано · UID '+s.uid:'Shizuku запущен, но разрешение ещё не выдано.');
-    el.className=s.granted?'good':'info';
+    el.className=s.granted?'good':'info'; if(top){top.textContent=el.textContent;top.className=el.className;}
   }catch(e){el.textContent='Не удалось получить состояние Shizuku.';}
 }
 window.onShizukuMessage=function(m){document.getElementById('shizukuStatus').textContent=m;};
