@@ -6,7 +6,7 @@
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand">◈ HYPEROS RU TOOLKIT</div><span class="chip">Xiaomi · CN / RU</span></header>
 <section class="hero"><div class="eyebrow">Device companion · HyperOS 3 / 4</div><h1>Настрой китайский<br>HyperOS по-человечески.</h1><p>Пошаговая настройка русского языка, региона, Google, приложений, уведомлений и диагностики. Инструменты ничего не меняют на телефоне сами — команды только для чтения или копирования.</p><div class="progress"><div class="bar" id="bar"></div></div><div class="progressline"><span id="progressText">0 из 10 выполнено</span><span id="percent">0%</span></div></section>
-<nav class="nav"><button class="active" data-tab="guide">Настройка</button><button data-tab="diagnostics">Диагностика</button><button data-tab="apps">Приложения</button><button data-tab="boot">Загрузчик</button><button data-tab="tips">Полезное</button></nav>
+<nav class="nav"><button class="active" data-tab="guide">Настройка</button><button data-tab="shizuku">Shizuku</button><button data-tab="diagnostics">Диагностика</button><button data-tab="apps">Приложения</button><button data-tab="boot">Загрузчик</button><button data-tab="tips">Полезное</button></nav>
 <section id="guide" class="tab active"><div class="grid"><div class="stack">
 <div class="panel"><div class="tag">ВАШ ПРОФИЛЬ</div><h2>Xiaomi 15 Ultra · xuanyuan</h2><div class="stat"><div><b>CNXM</b><span>Китайская ветка</span></div><div><b>HyperOS 4.0.5.0</b><span>Заявленная сборка</span></div><div><b>OS 4.0.5.0.XOACNXM.D02</b><span>Полный номер сборки</span></div><div><b>CN</b><span>Регион прошивки</span></div></div><div class="warn">Русский язык может отсутствовать в системной CN-прошивке. Смена региона не добавляет отсутствующие переводы. Не устанавливай чужую прошивку и не блокируй загрузчик на несовпадающей региональной сборке.</div></div>
 <div class="step"><div class="stephead"><div class="num">01</div><div><h3>Резервная копия и безопасность</h3><p>Сохрани фото, чаты и документы. Убедись, что помнишь пароль Xiaomi Account и знаешь способ восстановления доступа.</p></div></div><label class="check"><input type="checkbox"> Резервная копия готова</label></div>
@@ -20,7 +20,22 @@
 <div class="step"><div class="stephead"><div class="num">09</div><div><h3>Проверка китайских приложений</h3><p>Сначала определи пакет и его назначение. Не удаляй системные службы, обновления, безопасность, камеру, телефон, сообщения, лаунчер, Mi Account, Find Device или компоненты Google.</p></div></div><label class="check"><input type="checkbox"> Список приложений изучен</label></div>
 <div class="step"><div class="stephead"><div class="num">10</div><div><h3>Финальная проверка</h3><p>Проверь звонки, мобильный интернет, Wi‑Fi, Bluetooth, NFC, камеру, GPS, уведомления, обновления и резервное копирование.</p></div></div><label class="check"><input type="checkbox"> Телефон проверен после настройки</label></div>
 </div><aside class="stack"><div class="panel"><h2>Быстрые ссылки</h2><a class="link" href="https://www.mi.com/global/" target="_blank"><b>Xiaomi Global</b><span class="small">Поддержка производителя</span></a><a class="link" href="https://developer.android.com/" target="_blank"><b>Android Developers</b><span class="small">Документация ADB</span></a><a class="link" href="https://play.google.com/store" target="_blank"><b>Google Play</b></a><a class="link" href="https://www.rustore.ru/" target="_blank"><b>RuStore</b></a></div><div class="panel"><h2>Важное про CN</h2><div class="good">CNXM — китайская ветка ПО. Регион в настройках не превращает её в Global или EEA.</div><p class="small">Функции зависят от точной сборки и региона. Перед крупными изменениями сверяй информацию с официальной поддержкой Xiaomi.</p></div></aside></div></section>
-<section id="diagnostics" class="tab"><div class="grid"><div class="panel"><h2>Диагностика через ADB</h2><p>Команды ниже только читают свойства системы. Скопируй команду в терминал компьютера с установленными Platform Tools.</p><div class="item"><b>Сведения об устройстве и прошивке</b><div class="code">adb shell getprop ro.product.model
+<section id="shizuku" class="tab"><div class="grid"><div class="panel">
+<h2>Управление через Shizuku</h2>
+<p>Прямое подключение к службе Shizuku на этом телефоне. После выдачи разрешения приложение сможет выполнять только встроенные диагностические команды.</p>
+<div id="shizukuStatus" class="info">Проверяю состояние Shizuku…</div>
+<div class="actions"><button class="primary" id="shizukuRefresh">Проверить подключение</button><button id="shizukuGrant">Выдать разрешение</button></div>
+<div class="item"><b>Проверить Google-компоненты</b><p>Проверяет Google Play Services, Play Store и Google Services Framework. Ничего не устанавливает.</p><button class="shizukuTask" data-task="google">Проверить Google</button></div>
+<div class="item"><b>Определить устройство</b><button class="shizukuTask" data-task="device">Считать сведения</button></div>
+<div class="item"><b>Список пользовательских приложений</b><button class="shizukuTask" data-task="apps">Получить список</button></div>
+<div class="item"><b>Статус загрузчика</b><button class="shizukuTask" data-task="boot">Проверить загрузчик</button></div>
+<div class="item"><b>Батарея и ядро</b><div class="actions"><button class="shizukuTask" data-task="battery">Батарея</button><button class="shizukuTask" data-task="kernel">Ядро</button></div></div>
+<h3>Результат</h3><pre id="shizukuOutput" class="code">Здесь появятся результаты диагностики.</pre>
+</div><aside class="panel"><h2>Первый запуск Shizuku</h2>
+<ol><li>Установи официальное приложение Shizuku.</li><li>Открой Настройки → Для разработчиков → Беспроводная отладка и включи её.</li><li>В Shizuku выбери запуск через беспроводную отладку и следуй его экранным инструкциям сопряжения.</li><li>Вернись сюда, нажми «Проверить подключение», затем «Выдать разрешение».</li><li>После перезагрузки Shizuku может потребоваться запустить заново.</li></ol>
+<div class="warn">Shizuku работает с правами ADB shell, а не с полными правами root. Android и HyperOS могут запрещать отдельные операции. Приложение не удаляет системные пакеты и не меняет загрузчик.</div>
+<a class="link" href="https://shizuku.rikka.app/" target="_blank"><b>Официальная информация о Shizuku</b><span class="small">Требуется отдельная установка приложения Shizuku</span></a>
+</aside></div></section>\n<section id="diagnostics" class="tab"><div class="grid"><div class="panel"><h2>Диагностика через ADB</h2><p>Команды ниже только читают свойства системы. Скопируй команду в терминал компьютера с установленными Platform Tools.</p><div class="item"><b>Сведения об устройстве и прошивке</b><div class="code">adb shell getprop ro.product.model
 adb shell getprop ro.product.device
 adb shell getprop ro.build.version.release
 adb shell getprop ro.build.version.incremental
@@ -37,4 +52,27 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.quer
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{let ok=await copyText(b.dataset.copy);b.textContent=ok?'Скопировано ✓':'Не удалось — выдели текст вручную';setTimeout(()=>b.textContent='Копировать',1300)});
 function packageName(){let v=document.getElementById('pkg').value.trim();return /^[a-zA-Z0-9_]+(\.[a-zA-Z0-9_]+)+$/.test(v)?v:null}document.getElementById('inspect').onclick=()=>{let p=packageName();document.getElementById('out').textContent=p?'adb shell dumpsys package '+p:'Введи корректное имя пакета, например com.example.app'};document.getElementById('restore').onclick=()=>{let p=packageName();document.getElementById('out').textContent=p?'adb shell cmd package install-existing '+p:'Введи корректное имя пакета'};document.getElementById('copyOut').onclick=()=>copyText(document.getElementById('out').textContent);
 document.getElementById('reset').onclick=()=>{if(confirm('Сбросить все галочки чек-листа?')){checks.forEach((c,i)=>{c.checked=false;try{localStorage.removeItem('hyru-'+i)}catch(e){}});progress()}};
-</script></body></html>
+
+// Native Shizuku bridge
+let shizukuCallId=0;
+function refreshShizuku(){
+  const el=document.getElementById('shizukuStatus');
+  if(!window.XiaomiNative){el.textContent='Нативный модуль недоступен. Установи Android APK, а не открывай HTML в браузере.';return;}
+  try{
+    const s=JSON.parse(XiaomiNative.status());
+    el.textContent=!s.running?'Shizuku не запущен. Запусти службу в приложении Shizuku.':(s.granted?'Подключено · разрешение выдано · UID '+s.uid:'Shizuku запущен, но разрешение ещё не выдано.');
+    el.className=s.granted?'good':'info';
+  }catch(e){el.textContent='Не удалось получить состояние Shizuku.';}
+}
+window.onShizukuMessage=function(m){document.getElementById('shizukuStatus').textContent=m;};
+window.onShizukuPermission=function(granted){document.getElementById('shizukuStatus').textContent=granted?'Разрешение Shizuku выдано.':'Разрешение не выдано.';document.getElementById('shizukuStatus').className=granted?'good':'warn';};
+window.onShizukuResult=function(id,result){document.getElementById('shizukuOutput').textContent=result;};
+document.getElementById('shizukuRefresh').onclick=refreshShizuku;
+document.getElementById('shizukuGrant').onclick=()=>{if(window.XiaomiNative)XiaomiNative.requestPermission();else window.onShizukuMessage('Открой установленный APK на Android.');};
+document.querySelectorAll('.shizukuTask').forEach(b=>b.onclick=()=>{
+  if(!window.XiaomiNative){window.onShizukuMessage('Нативный модуль Shizuku недоступен.');return;}
+  const id='task-'+(++shizukuCallId);document.getElementById('shizukuOutput').textContent='Выполняю проверку…';
+  XiaomiNative.runTask(b.dataset.task,id);
+});
+refreshShizuku();
+\n</script></body></html>
