@@ -53,8 +53,17 @@ ol,ul{padding-left:22px;color:#c6c6ca;font-size:14px}li{margin:9px 0}hr{border-c
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand">XIAOMI · HYPEROS</div><span class="chip">CN · 4.0.5.0</span></header>
 <section class="hero"><div class="eyebrow">Моё устройство</div><h1>Настройки</h1><p>Первоначальная настройка Xiaomi 15 Ultra · китайская версия</p><div class="progress"><div class="bar" id="bar"></div></div><div class="progressline"><span id="progressText">0 из 10 выполнено</span><span id="percent">0%</span></div></section>
-<nav class="nav"><button class="active" data-tab="guide">Настройка</button><button data-tab="shizuku">Shizuku</button><button data-tab="diagnostics">Диагностика</button><button data-tab="apps">Приложения</button><button data-tab="boot">Загрузчик</button><button data-tab="tips">Полезное</button></nav>
-<section id="guide" class="tab active"><div class="grid"><div class="stack">
+<nav class="nav"><button class="active" data-tab="multitool">MultiTool</button><button data-tab="guide">Гид</button><button data-tab="shizuku">Shizuku</button><button data-tab="diagnostics">Диагностика</button><button data-tab="apps">Приложения</button><button data-tab="boot">Загрузчик</button><button data-tab="tips">Полезное</button></nav>
+<section id="multitool" class="tab active">
+<div class="panel"><div class="tag">XIAOMI 15 ULTRA · CN</div><h2>Панель управления</h2><p>Реальные операции выполняются локально через Shizuku. Подключи Shizuku и выдай разрешение, затем запускай нужный инструмент.</p><div id="shizukuStatusTop" class="info">Проверка Shizuku…</div><div class="actions"><button class="primary" id="topRefresh">Подключить / обновить</button><button id="topGrant">Выдать доступ</button></div></div>
+<div class="grid">
+<div class="panel"><h2>Debloat · приложения</h2><p>Список пользовательских приложений, просмотр сведений, отключение и восстановление. Системные пакеты защищены от отключения.</p><div class="actions"><button class="shizukuTask" data-task="apps">Список пользовательских</button><button class="shizukuTask" data-task="allapps">Список включённых</button></div><label class="small" for="toolPkg">Имя пакета</label><input class="field" id="toolPkg" placeholder="com.example.app" spellcheck="false"><div class="actions"><button id="pkgInspect">Информация</button><button id="pkgDisable">Отключить</button><button id="pkgEnable">Восстановить</button></div><div class="warn">Отключение может нарушить работу приложения. Начинай только с необязательных сторонних приложений. Перед действием показывается подтверждение.</div></div>
+<div class="panel"><h2>Google · GMS</h2><p>Проверка наличия Google Play Services, Play Store и Google Services Framework.</p><button class="shizukuTask" data-task="google">Проверить Google</button><a class="link" href="https://play.google.com/store" target="_blank"><b>Открыть Google Play</b></a></div>
+<div class="panel"><h2>Система</h2><p>Изменения применяются сразу и доступны для отката.</p><div class="item"><b>Скорость анимаций</b><div class="actions"><button class="shizukuTask" data-task="animations_normal">1× Стандарт</button><button class="shizukuTask" data-task="animations_fast">0.5× Быстрее</button><button class="shizukuTask" data-task="animations_off">Выкл.</button></div></div><div class="info">Эти настройки можно вернуть кнопкой «1× Стандарт».</div></div>
+<div class="panel"><h2>Диагностика устройства</h2><div class="actions"><button class="shizukuTask" data-task="device">Устройство</button><button class="shizukuTask" data-task="battery">Батарея</button><button class="shizukuTask" data-task="storage">Память</button><button class="shizukuTask" data-task="thermal">Температура</button><button class="shizukuTask" data-task="network">Сеть</button><button class="shizukuTask" data-task="locale">Язык и регион</button><button class="shizukuTask" data-task="boot">Загрузчик</button><button class="shizukuTask" data-task="kernel">Ядро / RAM</button></div></div>
+<div class="panel"><h2>Вывод команд</h2><pre id="shizukuOutput" class="code">Подключи Shizuku, затем выбери инструмент.</pre><div class="actions"><button id="copyResult">Копировать результат</button></div></div>
+</div></section>
+<section id="guide" class="tab"><div class="grid"><div class="stack">
 <div class="panel"><div class="tag">УСТРОЙСТВО</div><h2>Xiaomi 15 Ultra</h2><div class="stat"><div><b>CNXM</b><span>Китайская ветка</span></div><div><b>HyperOS 4.0.5.0</b><span>Заявленная сборка</span></div><div><b>OS 4.0.5.0.XOACNXM.D02</b><span>Полный номер сборки</span></div><div><b>CN</b><span>Регион прошивки</span></div></div><div class="warn">Русский язык может отсутствовать в системной CN-прошивке. Смена региона не добавляет отсутствующие переводы. Не устанавливай чужую прошивку и не блокируй загрузчик на несовпадающей региональной сборке.</div></div>
 <div class="step"><div class="stephead"><div class="num">01</div><div><h3>Резервная копия и безопасность</h3><p>Сохрани фото, чаты и документы. Убедись, что помнишь пароль Xiaomi Account и знаешь способ восстановления доступа.</p></div></div><label class="check"><input type="checkbox"> Резервная копия готова</label></div>
 <div class="step"><div class="stephead"><div class="num">02</div><div><h3>Проверить системный язык</h3><p>Настройки → Дополнительные настройки → Языки и ввод → Языки. Если Русский доступен — перемести его на первое место. Если его нет, не используй неизвестные «русификаторы» с root.</p></div></div><label class="check"><input type="checkbox"> Проверил список языков</label></div>
@@ -116,6 +125,24 @@ function refreshShizuku(){
 window.onShizukuMessage=function(m){document.getElementById('shizukuStatus').textContent=m;};
 window.onShizukuPermission=function(granted){document.getElementById('shizukuStatus').textContent=granted?'Разрешение Shizuku выдано.':'Разрешение не выдано.';document.getElementById('shizukuStatus').className=granted?'good':'warn';};
 window.onShizukuResult=function(id,result){document.getElementById('shizukuOutput').textContent=result;};
+
+function callToolTask(task){
+  if(!window.XiaomiNative){window.onShizukuMessage('Открой установленный APK на Android.');return;}
+  const id='task-'+(++shizukuCallId);
+  document.getElementById('shizukuOutput').textContent='Выполняю: '+task+'…';
+  XiaomiNative.runTask(task,id);
+}
+function getToolPackage(){
+  const p=document.getElementById('toolPkg').value.trim();
+  return /^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+$/.test(p)?p:null;
+}
+document.getElementById('pkgInspect').onclick=()=>{const p=getToolPackage();if(!p){alert('Введи корректное имя пакета.');return;}callToolTask('inspect|'+p);};
+document.getElementById('pkgDisable').onclick=()=>{const p=getToolPackage();if(!p){alert('Введи корректное имя пакета.');return;}if(confirm('Отключить стороннее приложение '+p+'? Это может нарушить его работу. Системные пакеты защищены.'))callToolTask('disable|'+p);};
+document.getElementById('pkgEnable').onclick=()=>{const p=getToolPackage();if(!p){alert('Введи корректное имя пакета.');return;}if(confirm('Восстановить приложение '+p+'?'))callToolTask('enable|'+p);};
+document.getElementById('topRefresh').onclick=()=>{refreshShizuku();if(window.XiaomiNative)XiaomiNative.requestPermission();};
+document.getElementById('topGrant').onclick=()=>{if(window.XiaomiNative)XiaomiNative.requestPermission();};
+document.getElementById('copyResult').onclick=()=>copyText(document.getElementById('shizukuOutput').textContent);
+
 document.getElementById('shizukuRefresh').onclick=refreshShizuku;
 document.getElementById('shizukuGrant').onclick=()=>{if(window.XiaomiNative)XiaomiNative.requestPermission();else window.onShizukuMessage('Открой установленный APK на Android.');};
 document.querySelectorAll('.shizukuTask').forEach(b=>b.onclick=()=>{
